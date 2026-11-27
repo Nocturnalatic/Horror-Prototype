@@ -185,17 +185,15 @@ public class PlayerControls : MonoBehaviour
     IEnumerator StaggerPlayerSpeed(float duration, float strength)
     {
         float t = 0;
-        float finalSpeed = baseMoveSpeed;
-        float startSpeed = baseMoveSpeed * strength;
-        float currentSpeed = startSpeed;
+        float originalSpeed = baseMoveSpeed;
+        float startSpeed = originalSpeed * strength;
 
         while (t < duration)
         {
-            currentSpeed = Mathf.Lerp(startSpeed, finalSpeed, t / duration);
-            baseMoveSpeed = currentSpeed;
+            baseMoveSpeed = Mathf.Lerp(startSpeed, originalSpeed, t / duration);
             t += Time.deltaTime;
-            yield return new WaitForFixedUpdate();
+            yield return null; // wait one render frame, consistent with Time.deltaTime
         }
-        baseMoveSpeed = finalSpeed;
+        baseMoveSpeed = originalSpeed;
     }
 }

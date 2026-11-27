@@ -35,6 +35,8 @@ public class FakeEnemy : MonoBehaviour
             {
                 if (hit.collider.CompareTag("Player"))
                 {
+                    disable = true;
+                    lifeTime = 3;
                     StartCoroutine(LungeAtPlayer(transform.position + dirToPlayerNoY * hit.distance));
                 }
             }
@@ -49,14 +51,14 @@ public class FakeEnemy : MonoBehaviour
         animator.SetBool("IsRunning", true); // Play lunge animation if you have one
 
         animator.speed = 2.0f;
-        float speed = 0.03f; // Adjust speed as needed
-        float stoppingDistance = 1f; // To prevent jittering at the end
+        float speed = 8; // Adjust speed as needed
+        float stoppingDistance = 2f; // To prevent jittering at the end
         while (Vector3.Distance(transform.position, targetPos) > stoppingDistance)
         {
             Vector3 dir = new Vector3(targetPos.x-transform.position.x, 0, targetPos.z-transform.position.z);
             transform.rotation = Quaternion.LookRotation((targetPos - transform.position).normalized);
             transform.position = Vector3.MoveTowards(transform.position, targetPos, speed * Time.deltaTime);
-            yield return new WaitForFixedUpdate();
+            yield return null;
         }
         player.GetComponent<PlayerSanity>().PlayerCaught(0.2f, 1f);
         player.GetComponent<PlayerSanity>().ModifySanity(1.5f);

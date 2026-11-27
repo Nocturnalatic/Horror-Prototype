@@ -51,6 +51,7 @@ public class PlayerSanity : MonoBehaviour
         lowPassFilter = Camera.main.GetComponent<AudioLowPassFilter>();
         currentSanity = maxSanity; // Start at full sanity
         StartCoroutine(PassiveSanityDrain());
+        StartCoroutine(InitHallucinations());
     }
 
     IEnumerator PassiveSanityDrain()
@@ -84,6 +85,11 @@ public class PlayerSanity : MonoBehaviour
     public void ModifySanity(float amount)
     {
         currentSanity = Mathf.Clamp(currentSanity + amount, 0, maxSanity);
+
+        if (currentSanity <= 75.0f)
+        {
+            StartCoroutine(HallucinationManager.instance.StartHallucinations());
+        }
     }
 
     private void CheckSanityEffects()
@@ -158,12 +164,7 @@ public class PlayerSanity : MonoBehaviour
         {
             enemyRef = GameObject.FindGameObjectWithTag("Enemy");
         }
-        StartCoroutine(InitHallucinations());
-        startRandomSounds = currentSanity <= 75.0f;
-        if (startRandomSounds)
-        {
-            StartCoroutine(HallucinationManager.instance.StartHallucinations());
-        }
+
         CheckSanityEffects();
     }
 

@@ -117,7 +117,7 @@ public class HallucinationManager : MonoBehaviour
                 case HALLUCINATION_TYPE.WHISPERS:
                     {
                         print("Whispers Event");
-                        Vector3 spawnPos = Random.insideUnitSphere * 20;
+                        Vector3 spawnPos = Random.insideUnitSphere * 10;
                         spawnPos.y = playerRef.transform.position.y + 1.76f;
                         AudioSource whisper = Instantiate(whisperPrefabs[Random.Range(0, whisperPrefabs.Count)]).GetComponent<AudioSource>();
                         whisper.pitch = Random.Range(0.8f, 1.2f);
@@ -165,7 +165,7 @@ public class HallucinationManager : MonoBehaviour
                 case HALLUCINATION_TYPE.DISTANT_SCREAMS:
                     {
                         print("Scream Event");
-                        Vector3 spawnPos = Random.insideUnitSphere * 20;
+                        Vector3 spawnPos = Random.insideUnitSphere * 10;
                         spawnPos.y = playerRef.transform.position.y + 1.76f;
                         AudioSource scream = Instantiate(screamPrefabs[Random.Range(0, screamPrefabs.Count)]).GetComponent<AudioSource>();
                         scream.pitch = Random.Range(0.7f, 0.9f);
@@ -224,13 +224,13 @@ public class HallucinationManager : MonoBehaviour
         float t = 0;
         while (t < 1)
         {
-            playerPanting.volume = Mathf.Lerp(0f, 0.5f, t / 1);
+            playerPanting.volume = Mathf.Lerp(0f, 0.3f, t / 1);
             t += Time.deltaTime;
             yield return null;
         }
-        playerPanting.volume = 0.5f;
+        playerPanting.volume = 0.3f;
         t = 0f;
-        float duration = Random.Range(4, 8f);
+        float duration = Random.Range(2, 3f);
         yield return new WaitForSeconds(duration * 0.5f);
         while (t < duration)
         {
